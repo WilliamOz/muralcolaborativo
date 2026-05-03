@@ -1,0 +1,485 @@
+:root {
+  color-scheme: light;
+  --ink: #1e2329;
+  --muted: #64707d;
+  --line: #d7dde4;
+  --surface: #ffffff;
+  --board: #183928;
+  --nav: #ffffff;
+  --accent: #2f6df6;
+  --accent-strong: #2256c8;
+  --shadow: 0 12px 22px rgba(30, 35, 41, 0.18);
+  --note-width: 194px;
+  font-family: "Momo Trust Display", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 960px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background: var(--board);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.topbar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  left: 12px;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.navbar {
+  display: grid;
+  width: min(100%, 980px);
+  min-height: 52px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 8px 10px;
+  border: 1px solid rgba(30, 35, 41, 0.12);
+  border-radius: 7px;
+  color: var(--ink);
+  background: var(--nav);
+  box-shadow: 0 4px 12px rgba(30, 35, 41, 0.18);
+  pointer-events: auto;
+}
+
+.nav-brand {
+  border-right: 1px solid var(--line);
+  padding: 0 14px 0 6px;
+  color: #14375c;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: minmax(120px, 145px) minmax(250px, 1fr) minmax(110px, 136px) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.field {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.field span,
+.toolbox-label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface);
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.swatch:focus-visible,
+.add-button:focus-visible,
+.delete-button:focus-visible,
+.reaction-button:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+}
+
+input,
+select {
+  height: 34px;
+  padding: 0 10px;
+}
+
+select {
+  cursor: pointer;
+}
+
+textarea {
+  height: 34px;
+  min-height: 34px;
+  max-height: 76px;
+  resize: vertical;
+  padding: 8px 10px;
+}
+
+.toolbox {
+  position: fixed;
+  top: 88px;
+  left: 14px;
+  z-index: 25;
+  width: 52px;
+  border: 1px solid rgba(30, 35, 41, 0.12);
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(30, 35, 41, 0.14);
+}
+
+.color-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  padding: 9px 8px 10px;
+  border: 0;
+}
+
+.toolbox-label {
+  display: flex;
+  width: 100%;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+  text-align: center;
+}
+
+.swatch {
+  width: 26px;
+  height: 26px;
+  border: 2px solid rgba(30, 35, 41, 0.18);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.swatch[data-color="yellow"],
+.note[data-color="yellow"] {
+  background: #fff785;
+}
+
+.swatch[data-color="pink"],
+.note[data-color="pink"] {
+  background: #ff58b2;
+}
+
+.swatch[data-color="blue"],
+.note[data-color="blue"] {
+  background: #a7d7ff;
+}
+
+.swatch[data-color="green"],
+.note[data-color="green"] {
+  background: #b8ff72;
+}
+
+.swatch[data-color="orange"],
+.note[data-color="orange"] {
+  background: #ffc14d;
+}
+
+.swatch[data-color="purple"],
+.note[data-color="purple"] {
+  background: #d7b7ff;
+}
+
+.swatch.is-selected {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.8);
+}
+
+.add-button {
+  display: inline-flex;
+  min-width: 104px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 12px;
+  color: #ffffff;
+  background: var(--accent);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background: var(--accent-strong);
+}
+
+.add-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.add-button span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.board {
+  position: relative;
+  flex: 1;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: var(--board);
+}
+
+.board::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("/assets/empty-blackboard.jpg?v=2");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  content: "";
+  pointer-events: none;
+}
+
+.board::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(rgba(5, 12, 8, 0.04), rgba(5, 12, 8, 0.12));
+  content: "";
+  pointer-events: none;
+}
+
+.empty-state {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 24px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.empty-state.is-hidden {
+  display: none;
+}
+
+.note {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  width: var(--note-width);
+  min-height: 150px;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  border: 0;
+  border-radius: 2px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.note::before {
+  position: absolute;
+  right: 10px;
+  bottom: -11px;
+  left: 14px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(30, 35, 41, 0.16);
+  content: "";
+  filter: blur(10px);
+  pointer-events: none;
+  transform: rotate(-2deg);
+  z-index: -1;
+}
+
+.note::after {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 26px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: -4px -4px 12px rgba(30, 35, 41, 0.08);
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.note.is-dragging {
+  z-index: 30;
+  cursor: grabbing;
+  box-shadow: 0 24px 60px rgba(30, 35, 41, 0.24);
+}
+
+.note-header {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.note-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-actions {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.note-date {
+  flex: 0 0 auto;
+  color: rgba(30, 35, 41, 0.58);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.delete-button {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(30, 35, 41, 0.12);
+  border-radius: 999px;
+  color: rgba(30, 35, 41, 0.6);
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.note:hover .delete-button,
+.delete-button:focus-visible {
+  opacity: 1;
+}
+
+.delete-button:hover {
+  color: #7f1d1d;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.note-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.note[data-font="momo"] .note-text {
+  font-family: "Momo Trust Display", ui-sans-serif, system-ui, sans-serif;
+}
+
+.note[data-font="system"] .note-text {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.note[data-font="serif"] .note-text {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.note[data-font="pen"] .note-text {
+  font-family: "Patrick Hand", "Comic Sans MS", cursive;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.note[data-font="pencil"] .note-text {
+  font-family: "Kalam", "Comic Sans MS", cursive;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.note[data-font="marker"] .note-text {
+  font-family: "Caveat", "Comic Sans MS", cursive;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.08;
+}
+
+.reactions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.reaction-button {
+  display: inline-flex;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid rgba(30, 35, 41, 0.14);
+  border-radius: 8px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.52);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.reaction-button:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.board-controls {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(30, 35, 41, 0.12);
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: var(--ink);
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(30, 35, 41, 0.14);
+  font-size: 13px;
+  font-weight: 900;
+}

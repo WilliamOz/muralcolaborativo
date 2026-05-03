@@ -1,0 +1,21 @@
+[
+  {
+    "id": "7236271f-54f6-4ccc-9239-ef0333a19567",
+    "text": "EU TE AMO THAYNARA",
+    "name": "William",
+    "color": "yellow",
+    "font": "marker",
+    "position": {
+      "x": 13,
+      "y": 14.3
+    },
+    "reactions": {
+      "like": 0,
+      "heart": 0,
+      "laugh": 0,
+      "party": 0
+    },
+    "createdAt": "2026-05-03T18:22:05.257Z",
+    "updatedAt": "2026-05-03T18:48:33.025Z"
+  }
+]
